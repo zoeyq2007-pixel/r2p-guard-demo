@@ -17,7 +17,7 @@
         url.startsWith('/api/') || url.includes('/personaldata_storage/')) {
       const data = url.includes('user-videos') ? {} :
         url.includes('user_data') || url.includes('personaldata_storage') ? {users: []} :
-        {status: 'unavailable', message: '公开展示版未连接分析服务'};
+        {status: 'unavailable', message: '服务器功能未开放，请联系管理员设置权限'};
       return Promise.resolve(new Response(JSON.stringify(data), {
         status: 200, headers: {'Content-Type': 'application/json'}
       }));
@@ -27,7 +27,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const note = document.createElement('div');
-    note.textContent = 'R2P-Guard 公开展示版 · 页面内容仅供演示，未连接视频分析服务';
+    note.textContent = 'R2P-Guard 公开展示版 · 登录、上传及 AI 分析请联系管理员设置权限';
     note.setAttribute('role', 'note');
     Object.assign(note.style, {
       position: 'fixed', bottom: '12px', left: '50%', transform: 'translateX(-50%)',
