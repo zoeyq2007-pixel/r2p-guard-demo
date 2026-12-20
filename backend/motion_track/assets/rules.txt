@@ -1,0 +1,16 @@
+# Posture Rules
+# Format: Exercise|feature|min|max
+
+# Single Leg Stand (SLS) rules
+SLS|knee_bend|15|30
+SLS|hip_adduction|-10|10
+SLS|trunk_lean|-15|15
+
+# Countermovement Jump (CMJ) rules
+CMJ|knee_angle_min|90|150
+CMJ|hip_flexion|30|60
+CMJ|takeoff_angle|15|30
+
+# Balance rules
+Balance|sway_amplitude|0|100
+Balance|stance_width|30|60
