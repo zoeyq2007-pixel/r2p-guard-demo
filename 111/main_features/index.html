@@ -629,15 +629,15 @@
                     <p style="margin-bottom: 16px; color: #86868b;">以下是您上传的测试视频分析结果：</p>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
                         <div class="video-card" style="padding: 16px; border: 1px solid #e0e0e0; border-radius: 12px; background: #f5f5f7;">
-                            <div style="font-weight: 600; margin-bottom: 8px; color: #1d1d1f;">单腿深蹲测试</div>
-                            <div style="font-size: 14px; color: #86868b; margin-bottom: 12px;">平衡能力评估</div>
+                            <div style="font-weight: 600; margin-bottom: 8px; color: #1d1d1f;">右腿支撑测试</div>
+                            <div style="font-size: 14px; color: #86868b; margin-bottom: 12px;">服务器分析结果</div>
                             <div id="singleLegVideo" style="text-align: center; color: #86868b; font-size: 14px;">
                                 加载中...
                             </div>
                         </div>
                         <div class="video-card" style="padding: 16px; border: 1px solid #e0e0e0; border-radius: 12px; background: #f5f5f7;">
-                            <div style="font-weight: 600; margin-bottom: 8px; color: #1d1d1f;">纵跳测试</div>
-                            <div style="font-size: 14px; color: #86868b; margin-bottom: 12px;">爆发力评估</div>
+                            <div style="font-weight: 600; margin-bottom: 8px; color: #1d1d1f;">左腿支撑测试</div>
+                            <div style="font-size: 14px; color: #86868b; margin-bottom: 12px;">服务器分析结果</div>
                             <div id="verticalJumpVideo" style="text-align: center; color: #86868b; font-size: 14px;">
                                 加载中...
                             </div>
@@ -648,6 +648,29 @@
                 <script>
                     // 加载用户测试视频
                     async function loadUserVideos() {
+                        if (new URLSearchParams(location.search).has('cv')) {
+                            let saved = null;
+                            try { saved = JSON.parse(sessionStorage.getItem('r2pAnalysisResult')); } catch (_) {}
+                            for (const [id, leg] of [['singleLegVideo', 'right'], ['verticalJumpVideo', 'left']]) {
+                                const container = document.getElementById(id);
+                                const result = saved?.[leg];
+                                container.replaceChildren();
+                                if (result?.result_video && saved?.apiBase) {
+                                    try {
+                                        const videoUrl = new URL(result.result_video, saved.apiBase + '/');
+                                        if (videoUrl.origin !== new URL(saved.apiBase).origin) throw new Error('Unexpected video origin');
+                                        const video = document.createElement('video');
+                                        video.controls = true;
+                                        video.style.cssText = 'width:100%;border-radius:8px;max-height:220px';
+                                        video.src = videoUrl.href;
+                                        container.appendChild(video);
+                                        continue;
+                                    } catch (_) {}
+                                }
+                                container.textContent = '分析指标已返回，服务器未提供处理后视频。';
+                            }
+                            return;
+                        }
                         try {
                             // 从后端API获取用户视频数据
                             const response = await fetch('/api/user-videos');
@@ -1497,12 +1520,13 @@
         // 页面加载时更新用户信息
         document.addEventListener('DOMContentLoaded', function() {
             updateUserInfo();
-
-            const mockLeftCV = 0.85;
-            const mockRightCV = 0.65;
-            const leftStability = Math.round((1 - mockLeftCV) * 100);
-            const rightStability = Math.round((1 - mockRightCV) * 100);
-            updateStatusLightsBasedOnStability(leftStability, rightStability);
+            if (!new URLSearchParams(location.search).has('cv')) {
+                const mockLeftCV = 0.85;
+                const mockRightCV = 0.65;
+                const leftStability = Math.round((1 - mockLeftCV) * 100);
+                const rightStability = Math.round((1 - mockRightCV) * 100);
+                updateStatusLightsBasedOnStability(leftStability, rightStability);
+            }
         });
     </script>
 </body>

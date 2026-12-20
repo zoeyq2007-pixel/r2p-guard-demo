@@ -1,1 +1,378 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>动作示范 · R2P-Guard</title><script src="../demo.js"></script><style>*{box-sizing:border-box}body{margin:0;background:#0f172a;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:950px;margin:auto;padding:35px 24px 70px}a{color:#9bc4ff}h1{margin:42px 0 24px}video{width:100%;aspect-ratio:16/9;background:#000;border-radius:18px}p{color:#cbd5e1;line-height:1.7}.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:25px}</style></head><body><main><a href="main.html">← 返回主界面</a><h1>动作示范</h1><video controls playsinline preload="metadata" src="../videos/示范视频.mp4"></video><p>观看项目原有的动作示范视频。</p><div class="links"><a href="warmup-videos.html">查看全部演示视频</a><a href="../server-access.html">上传视频或使用 AI 分析：联系管理员设置权限</a></div></main></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动作示范视频</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0071e3;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #0071e3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .main-content {
+            margin-top: 40px;
+        }
+
+        .video-section {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #1d1d1f;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 32px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-controls {
+            margin-top: 24px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #0071e3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            margin-left: 12px;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+
+        .btn-warning {
+            background-color: #ff9500;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #e68600;
+        }
+
+        .btn-success {
+            background-color: #34c759;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #28a745;
+        }
+
+        .stage-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .stage-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            position: relative;
+        }
+
+        .stage-dot.active {
+            background-color: #0071e3;
+            transform: scale(1.1);
+        }
+
+        .stage-dot.completed {
+            background-color: #34c759;
+        }
+
+        .stage-connector {
+            width: 60px;
+            height: 3px;
+            background-color: #e0e0e0;
+            margin: 0 8px;
+        }
+
+        .stage-connector.active {
+            background-color: #0071e3;
+        }
+
+        .stage-connector.completed {
+            background-color: #34c759;
+        }
+
+        .stage-label {
+            font-size: 14px;
+            color: #86868b;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .countdown {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .countdown-number {
+            font-size: 120px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .leg-indicator {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .leg-indicator.right {
+            background-color: #fff3e0;
+            color: #ff9500;
+        }
+
+        .leg-indicator.left {
+            background-color: #e3f2fd;
+            color: #0071e3;
+        }
+
+        .upload-status {
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            margin-top: 16px;
+        }
+
+        .upload-status.success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+
+        .upload-status.error {
+            background-color: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+
+        .uploading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            flex-direction: column;
+            display: none;
+        }
+
+        .uploading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #0071e3;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 24px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+
+            .video-section {
+                padding: 24px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .countdown-number {
+                font-size: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="main.html" class="btn btn-secondary" style="padding: 8px 16px; font-size: 14px;">返回主界面</a>
+                <div class="logo">R2P-Guard</div>
+            </div>
+            <div class="user-info">
+                <span id="userName">演示访客</span>
+                <div class="user-avatar" id="userAvatar">演</div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="video-section">
+                <div class="stage-indicator">
+                    <div style="text-align: center;">
+                        <div class="stage-dot active" id="stage1">1</div>
+                        <div class="stage-label">示范</div>
+                    </div>
+                    <div class="stage-connector" id="conn1"></div>
+                    <div style="text-align: center;">
+                        <div class="stage-dot" id="stage2">2</div>
+                        <div class="stage-label">右腿拍摄</div>
+                    </div>
+                    <div class="stage-connector" id="conn2"></div>
+                    <div style="text-align: center;">
+                        <div class="stage-dot" id="stage3">3</div>
+                        <div class="stage-label">右腿上传</div>
+                    </div>
+                    <div class="stage-connector" id="conn3"></div>
+                    <div style="text-align: center;">
+                        <div class="stage-dot" id="stage4">4</div>
+                        <div class="stage-label">左腿拍摄</div>
+                    </div>
+                    <div class="stage-connector" id="conn4"></div>
+                    <div style="text-align: center;">
+                        <div class="stage-dot" id="stage5">5</div>
+                        <div class="stage-label">左腿上传</div>
+                    </div>
+                </div>
+
+                <h2 class="section-title" id="videoTitle">动作示范视频</h2>
+                <p style="margin-bottom: 24px; color: #86868b;" id="videoDescription">请观看以下动作示范视频，然后按照示范进行动作</p>
+
+                <div class="leg-indicator" id="legIndicator" style="display: none;"></div>
+
+                <div class="video-container">
+                    <video id="demoVideo" controls>
+                        <source src="../videos/示范视频.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放。
+                    </video>
+                </div>
+
+                <div class="upload-status" id="uploadStatus"></div>
+
+                <div class="video-controls" id="videoControls">
+                    <button id="startButton" class="btn btn-primary" style="display: none;">开始右腿拍摄</button>
+                    <button id="continueButton" class="btn btn-warning" style="display: none;">继续左腿拍摄</button>
+                    <button id="finishButton" class="btn btn-success" style="display: none;">完成测试</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="countdown" id="countdown">
+        <div class="countdown-number" id="countdownNumber">3</div>
+    </div>
+
+    <div class="uploading-overlay" id="uploadingOverlay">
+        <div class="uploading-spinner"></div>
+        <div class="uploading-text">视频正在上传分析，请耐心等待...</div>
+    </div>
+
+    <script src="../config.js"></script>
+    <script src="assessment-flow.js"></script>
+</body>
+</html>
