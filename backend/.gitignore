@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+runtime_data/
+outputs/
+temp_gvhmr_output/
+uploads/
+uploaded_videos/
+*.pt
+*.mp4
