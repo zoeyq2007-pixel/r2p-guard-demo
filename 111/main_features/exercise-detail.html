@@ -1,1 +1,50 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>动作详情 · R2P-Guard</title><script src="../demo.js"></script><style>*{box-sizing:border-box}body{margin:0;background:#0f172a;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:950px;margin:auto;padding:35px 24px 70px}a{color:#9bc4ff}h1{margin:42px 0 24px}video{width:100%;aspect-ratio:16/9;background:#000;border-radius:18px}p{color:#cbd5e1;line-height:1.7}.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:25px}</style></head><body><main><a href="main.html">← 返回主界面</a><h1>动作详情</h1><video controls playsinline preload="metadata" src="../videos/动态拉伸1.mp4"></video><p>观看项目原有的动作示范视频。</p><div class="links"><a href="warmup-videos.html">查看全部演示视频</a><a href="../server-access.html">上传视频或使用 AI 分析：联系管理员设置权限</a></div></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动作详情 · R2P-Guard</title>
+<script src="../demo.js"></script>
+<link rel="stylesheet" href="../styles/apple.css">
+<style>
+.detail{max-width:960px;margin:0 auto;padding:0 24px}
+.detail video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:var(--r);box-shadow:var(--sh-h)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{background:var(--card);box-shadow:var(--sh);border-radius:980px;padding:6px 14px;font-size:14px;color:var(--ink2)}
+.detail .desc{font-size:17px;line-height:1.65;color:var(--ink2);margin:20px 0 0;max-width:46em}
+.detail .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+</style></head><body><header></header>
+<div class="page-head" style="max-width:960px"><h1 id="t">动态拉伸</h1><p id="s">热身动作示范</p></div>
+<main class="detail">
+  <video id="v" controls playsinline preload="metadata" src="../videos/动态拉伸1.mp4"></video>
+  <div class="meta" id="m"></div>
+  <p class="desc" id="d"></p>
+  <div class="acts"><a class="btn btn-primary" id="next" href="warmup.html">下一个动作</a><a class="btn btn-secondary" href="warmup-videos.html">全部训练视频</a></div>
+</main>
+<script src="../ui.js"></script>
+<script>
+{
+  const L = [
+    ['动态拉伸','动态拉伸1.mp4','7分钟','针对下肢肌肉群的动态拉伸（7个动作），提升关节活动度，适合每次训练前进行。',['腿部','髋部']],
+    ['四足支撑对侧摸肩','core1.mp4','1.5分钟','单臂离地摸肩时身体会产生旋转趋势，腹斜肌和深层核心需要收缩来阻止晃动；支撑侧肩部提供稳定。',['核心','肩部','髋部']],
+    ['鸟狗伸展','core2.mp4','1.5分钟','抬起对侧手脚，锻炼核心抗旋转与抗伸展能力，同时激活臀大肌、腘绳肌和竖脊肌。',['核心','背部','髋部']],
+    ['仰卧直腿抬起','core3.mp4','1分钟','主要锻炼下腹部肌肉和髂腰肌，增强核心稳定性和下肢控制能力。',['核心','腿部']],
+    ['骨盆后倾蹬腿','core4.mp4','1分钟','激活核心肌群和臀部肌肉，改善骨盆稳定性和下肢力量。',['核心','髋部','腿部']],
+    ['俄罗斯转体','core5.mp4','1分钟','锻炼腹斜肌和核心旋转能力，提高躯干灵活性和爆发力。',['核心']],
+    ['死虫式','core6.mp4','1分钟','深层核心稳定性训练，增强腹横肌控制能力，保护腰椎。',['核心','背部']],
+    ['直腿交替举腿','core7.mp4','1分钟','强化下腹部肌肉和核心控制，提高下肢协调能力。',['核心','腿部']],
+    ['臀桥支撑','core8.mp4','1.5分钟','激活和强化臀大肌、核心肌群，改善骨盆前倾问题。',['核心','髋部','背部']],
+  ];
+  const n = new URLSearchParams(location.search).get('name');
+  const i = Math.max(0, L.findIndex(x => x[0] === n)), [name, file, dur, desc, parts] = L[i];
+  document.getElementById('t').textContent = name;
+  document.getElementById('s').textContent = '第 ' + (i + 1) + ' / ' + L.length + ' 个动作 · 建议时长 ' + dur;
+  document.getElementById('v').src = '../videos/' + file;
+  document.getElementById('d').textContent = desc;
+  document.getElementById('m').innerHTML = parts.map(p => '<span>' + p + '</span>').join('');
+  document.querySelector('.nav-title').textContent = name;
+  const nx = document.getElementById('next');
+  if (i + 1 < L.length) nx.href = 'exercise-detail.html?name=' + encodeURIComponent(L[i + 1][0]);
+  else { nx.textContent = '完成热身'; nx.href = 'warmup.html'; }
+}
+</script>
+</body></html>

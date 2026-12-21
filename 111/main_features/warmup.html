@@ -487,6 +487,7 @@
         }
     </style>
     <script src="../demo.js"></script>
+<link rel="stylesheet" href="../styles/apple.css">
 </head>
 <body>
     <div class="container">
@@ -595,7 +596,6 @@
 
                 <div class="action-buttons">
                     <button class="btn btn-primary" onclick="startWarmup()">开始热身</button>
-                    <a href="#" class="btn btn-secondary">调整方案</a>
                 </div>
             </div>
             <!-- 历史记录部分 -->
@@ -961,7 +961,7 @@
             data.warmupPlan.exercises.forEach((exercise, index) => {
                 const exerciseItem = document.createElement('div');
                 exerciseItem.className = 'exercise-item';
-                exerciseItem.setAttribute('onclick', `viewExerciseVideo(${index})`);
+                exerciseItem.setAttribute('onclick', `viewExerciseVideo('${exercise.name}')`);
                 exerciseItem.innerHTML = `
                     <div class="exercise-icon">${exercise.icon}</div>
                     <div class="exercise-details">
@@ -1208,5 +1208,6 @@
             updateUserInfo();
         });
     </script>
+<script src="../ui.js"></script>
 </body>
 </html>

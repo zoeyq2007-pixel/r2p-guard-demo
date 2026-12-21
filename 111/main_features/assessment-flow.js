@@ -97,20 +97,20 @@
     setStage(3);
     demoVideo.style.display = 'none';
     legIndicator.style.display = 'inline-block';
-    legIndicator.textContent = '右腿视频已提交';
-    title.textContent = '右腿拍摄已完成';
-    description.textContent = '服务器已收到右腿视频。继续拍摄左腿。';
-    setStatus('右腿视频提交成功。', 'success');
+    legIndicator.textContent = '右腿数据已提交';
+    title.textContent = '右腿测试已完成';
+    description.textContent = 'R2P 后端已收到右腿传感器数据。继续测试左腿。';
+    setStatus('右腿数据提交成功。', 'success');
     continueButton.style.display = 'inline-block';
   } else if (uploaded && taskId && leg === 'left') {
     sessionStorage.setItem('leftLegTaskId', taskId);
     setStage(5);
     demoVideo.style.display = 'none';
     legIndicator.style.display = 'inline-block';
-    legIndicator.textContent = '左腿视频已提交';
-    title.textContent = '双腿拍摄已完成';
-    description.textContent = '服务器已收到两段视频。点击“完成测试”查看分析状态。';
-    setStatus('左腿视频提交成功。', 'success');
+    legIndicator.textContent = '左腿数据已提交';
+    title.textContent = '双腿测试已完成';
+    description.textContent = 'R2P 后端已收到两段传感器数据。点击“完成测试”查看分析结果。';
+    setStatus('左腿数据提交成功。', 'success');
     finishButton.style.display = 'inline-block';
   } else {
     setStage(1);

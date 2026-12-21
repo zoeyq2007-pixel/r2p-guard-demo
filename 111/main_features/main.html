@@ -248,6 +248,7 @@
         }
     </style>
     <script src="../demo.js"></script>
+<link rel="stylesheet" href="../styles/apple.css">
 </head>
 <body>
     <div class="container">
@@ -274,10 +275,25 @@
             <section class="hero-section">
                 <h1 class="hero-title">R2P-Guard</h1>
                 <p class="hero-subtitle">全方位管理运动员的赛前状态、训练准备和疲劳恢复</p>
+                <p class="hero-subtitle" style="margin-top: 12px; font-size: 15px;">穿戴 R2P 传感器，完成左右腿支撑测试，约 1 分钟生成状态报告和训练视频推荐</p>
                 <div style="margin-top: 48px; display: flex; justify-content: center;">
-                    <button class="btn btn-primary" style="font-size: 18px; padding: 16px 32px;" onclick="showTestOptions()">开始检测</button>
+                    <button class="btn btn-primary btn-lg" onclick="startTest('assessment')">开始检测</button>
                 </div>
             </section>
+
+            <style>
+                .flow-steps { list-style: none; margin: 8px auto 0; padding: 0; max-width: 960px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+                .flow-steps li { background: #fff; border-radius: 20px; box-shadow: var(--sh); padding: 28px 26px; text-align: left; }
+                .flow-steps b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(0,113,227,.1); color: #0071e3; font-size: 15px; }
+                .flow-steps h3 { font-size: 19px; font-weight: 600; margin: 16px 0 6px; letter-spacing: -.02em; }
+                .flow-steps p { margin: 0; color: #6e6e73; font-size: 15px; line-height: 1.5; }
+                @media (max-width: 760px) { .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 12px; } .flow-steps li { padding: 20px; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 14px; } .flow-steps h3 { margin: 4px 0 2px; } .flow-steps p { grid-column: 2; } }
+            </style>
+            <ol class="flow-steps" aria-label="检测流程">
+                <li><b>1</b><h3>观看示范</h3><p>跟着视频了解测试动作和站姿要求</p></li>
+                <li><b>2</b><h3>双腿传感器测试</h3><p>右腿、左腿各支撑站稳 10 秒，R2P 实时采集</p></li>
+                <li><b>3</b><h3>报告与训练</h3><p>红黄绿灯状态评估，附推荐训练视频</p></li>
+            </ol>
 
             <!-- 测试选项模态框 -->
             <div id="testOptionsModal" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); display: none; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(10px);">
@@ -292,40 +308,6 @@
                 </div>
             </div>
 
-            <div class="features-grid">
-                <!-- 需求一：赛前快速评估 -->
-                <div class="feature-card" onclick="window.location.href='index.html'">
-                    <div class="feature-icon assessment">评估</div>
-                    <h2 class="feature-title">赛前快速评估</h2>
-                    <p class="feature-description">快速评估运动员赛前状态，提供红黄绿灯风险分级和基础行动建议，帮助教练做出更明智的决策。</p>
-                    <div class="feature-actions">
-                        <a href="index.html" class="btn btn-primary">查看详情</a>
-                        <span class="arrow-icon">→</span>
-                    </div>
-                </div>
-
-                <!-- 需求二：个体化运动准备 -->
-                <div class="feature-card" onclick="window.location.href='warmup.html'">
-                    <div class="feature-icon warmup">准备</div>
-                    <h2 class="feature-title">个体化运动准备</h2>
-                    <p class="feature-description">基于训练前状态评分，提供个性化热身推荐，逐步叠加历史数据学习能力，形成针对不同运动项目的专项准备系统。</p>
-                    <div class="feature-actions">
-                        <a href="warmup.html" class="btn btn-primary">查看详情</a>
-                        <span class="arrow-icon">→</span>
-                    </div>
-                </div>
-
-                <!-- 需求三：疲劳恢复与后续决策 -->
-                <div class="feature-card" onclick="window.location.href='recovery.html'">
-                    <div class="feature-icon recovery">恢复</div>
-                    <h2 class="feature-title">疲劳恢复与后续决策</h2>
-                    <p class="feature-description">从场间疲劳识别切入，延伸到赛后恢复追踪，最终沉淀成用户长期恢复模型，支持下次训练和比赛安排。</p>
-                    <div class="feature-actions">
-                        <a href="recovery.html" class="btn btn-primary">查看详情</a>
-                        <span class="arrow-icon">→</span>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -729,5 +711,6 @@
             }
         });
     </script>
+<script src="../ui.js"></script>
 </body>
 </html>

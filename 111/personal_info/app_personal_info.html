@@ -1,3 +1,81 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个人信息页面 · R2P-Guard</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:linear-gradient(145deg,#0b1224,#25345c);color:#fff;display:grid;place-items:center;padding:28px}.card{max-width:620px;width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:40px;box-shadow:0 18px 60px rgba(0,0,0,.2)}.eyebrow{color:#9bc4ff;font-weight:600;letter-spacing:.12em}h1{font-size:clamp(28px,5vw,44px);margin:12px 0}p{color:#d8deeb;line-height:1.8}a.button{display:inline-block;margin:20px 12px 0 0;padding:12px 22px;border-radius:12px;background:#63a6ff;color:#07142a;text-decoration:none;font-weight:700}a.secondary{background:rgba(255,255,255,.16);color:#fff}small{display:block;margin-top:25px;color:#abb7d1;line-height:1.6}
-</style><script src="../demo.js"></script></head><body><main class="card"><div class="eyebrow">R2P-GUARD · PUBLIC DEMO</div><h1>个人信息页面</h1><p>公开展示版不收集或保存个人信息。完整填写流程需要私有后端服务。</p><a class="button" href="../main_features/main.html">返回主界面</a><a class="button secondary" href="../welcome/app_welcome.html">返回欢迎页</a><small>此版本用于公开展示界面设计，不保存个人资料，也不提供运动评估结果。</small></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人信息 · R2P-Guard</title>
+<script src="../demo.js"></script>
+<link rel="stylesheet" href="../styles/apple.css">
+</head>
+<body>
+<header></header>
+<div class="page-head">
+  <h1>个人信息</h1>
+  <p>这些信息只保存在当前浏览器里。伤病部位会用来调整报告里推荐的训练动作。</p>
+</div>
+<form id="f" novalidate>
+  <section class="group"><h2>基本信息</h2><div class="list">
+    <div class="row"><label for="username">昵称</label><input type="text" id="username" maxlength="16" placeholder="演示访客" autocomplete="nickname"></div>
+    <div class="row"><span class="lbl">性别</span><div class="seg" data-k="gender" role="group" aria-label="性别"><button type="button" data-v="male">男</button><button type="button" data-v="female">女</button></div></div>
+    <div class="row"><label for="age">年龄</label><div class="field"><input type="number" id="age" min="8" max="90" inputmode="numeric" placeholder="未填写"><span class="unit">岁</span></div></div>
+    <div class="row"><label for="height">身高</label><div class="field"><input type="number" id="height" min="100" max="230" inputmode="decimal" placeholder="未填写"><span class="unit">cm</span></div></div>
+    <div class="row"><label for="weight">体重</label><div class="field"><input type="number" id="weight" min="25" max="200" inputmode="decimal" placeholder="未填写"><span class="unit">kg</span></div></div>
+    <div class="row"><label for="experience">运动经验</label><select id="experience"><option value="">未填写</option><option value="beginner">新手</option><option value="entry">入门</option><option value="intermediate">熟练</option><option value="advanced">资深</option></select></div>
+    <div class="row stack"><span class="lbl">训练目标</span><div class="chips" data-k="goals" data-multi role="group" aria-label="训练目标">
+      <button type="button" data-v="competition">专项竞技</button><button type="button" data-v="fitness">体能提升</button><button type="button" data-v="muscle">增肌强化</button><button type="button" data-v="fat-loss">减脂塑形</button><button type="button" data-v="rehab">康复训练</button><button type="button" data-v="relax">日常放松</button></div></div>
+  </div></section>
+  <section class="group"><h2>生活状态</h2><div class="list">
+    <div class="row"><label for="work">工作类型</label><select id="work"><option value="">未填写</option><option value="sedentary">久坐办公</option><option value="light">轻度活动</option><option value="moderate">中度活动</option><option value="heavy">重度体力</option></select></div>
+    <div class="row"><label for="frequency">每周运动</label><div class="field"><input type="number" id="frequency" min="0" max="21" inputmode="numeric" placeholder="未填写"><span class="unit">次</span></div></div>
+    <div class="row"><span class="lbl">睡眠质量</span><div class="seg" data-k="sleep" role="group" aria-label="睡眠质量"><button type="button" data-v="poor">较差</button><button type="button" data-v="fair">一般</button><button type="button" data-v="good">良好</button><button type="button" data-v="excellent">优秀</button></div></div>
+  </div></section>
+  <section class="group"><h2>伤病情况</h2><div class="list">
+    <div class="row stack"><span class="lbl">有伤病或不适的部位</span><div class="chips" data-k="injuryParts" data-multi role="group" aria-label="伤病部位">
+      <button type="button" data-v="shoulder">肩部</button><button type="button" data-v="back">背部</button><button type="button" data-v="hip">髋部</button><button type="button" data-v="knee">膝盖</button><button type="button" data-v="leg">腿部</button><button type="button" data-v="ankle">脚踝</button></div></div>
+  </div><p class="hint">选中的部位会让报告避开可能加重负担的动作。没有伤病就都不选。</p></section>
+  <div class="form-actions"><button type="button" class="btn btn-secondary" id="reset">清空</button><button type="submit" class="btn btn-primary">保存</button></div>
+</form>
+<script src="../ui.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i), f = $('f');
+  const load = () => { try { return JSON.parse(localStorage.getItem('currentUser')) || {}; } catch (_) { return {}; } };
+  const u = load(), pi = u.personal_info || {}, b = pi.basicInfo || {}, l = pi.lifeStatus || {}, h = pi.healthStatus || {};
+  const val = { gender: b.gender, goals: b.goals || [], sleep: l.sleep, injuryParts: h.injuryParts || [] };
+  const fill = () => {
+    $('username').value = u.username && u.username !== '演示访客' ? u.username : '';
+    for (const k of ['age','height','weight','experience']) $(k).value = b[k] ?? '';
+    for (const k of ['work','frequency']) $(k).value = l[k] ?? '';
+    document.querySelectorAll('[data-k]').forEach(g => g.querySelectorAll('button').forEach(x => {
+      const v = val[g.dataset.k]; x.setAttribute('aria-pressed', String(Array.isArray(v) ? v.includes(x.dataset.v) : v === x.dataset.v));
+    }));
+  };
+  document.querySelectorAll('[data-k]').forEach(g => g.addEventListener('click', e => {
+    const x = e.target.closest('button'); if (!x) return;
+    const k = g.dataset.k;
+    if (g.hasAttribute('data-multi')) { const s = new Set(val[k]); s.has(x.dataset.v) ? s.delete(x.dataset.v) : s.add(x.dataset.v); val[k] = [...s]; }
+    else val[k] = val[k] === x.dataset.v ? '' : x.dataset.v;
+    fill2(g, k);
+  }));
+  const fill2 = (g, k) => g.querySelectorAll('button').forEach(x => { const v = val[k]; x.setAttribute('aria-pressed', String(Array.isArray(v) ? v.includes(x.dataset.v) : v === x.dataset.v)); });
+  const num = id => { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : ''; };
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const next = { ...u, id: u.id || 'public-demo', username: $('username').value.trim() || '演示访客',
+      personal_info: { ...pi,
+        basicInfo: { ...b, gender: val.gender || '', age: num('age'), height: num('height'), weight: num('weight'), experience: $('experience').value, goals: val.goals },
+        lifeStatus: { ...l, work: $('work').value, frequency: num('frequency'), sleep: val.sleep || '' },
+        healthStatus: { ...h, injuryParts: val.injuryParts } } };
+    try { localStorage.setItem('currentUser', JSON.stringify(next)); } catch (_) { R2PUI.toast('浏览器没有允许保存'); return; }
+    Object.assign(u, next); window.R2PUI_paintUser && R2PUI_paintUser();
+    R2PUI.toast('已保存');
+  });
+  $('reset').addEventListener('click', () => {
+    for (const k in b) delete b[k]; for (const k in l) delete l[k];
+    Object.assign(val, { gender: '', goals: [], sleep: '', injuryParts: [] }); u.username = '';
+    fill(); R2PUI.toast('已清空，点“保存”生效');
+  });
+  fill();
+}
+</script>
+</body>
+</html>

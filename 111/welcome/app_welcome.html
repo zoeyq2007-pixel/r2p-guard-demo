@@ -156,15 +156,41 @@
         }
     </style>
     <script src="../demo.js"></script>
+    <style>
+        /* Apple-style launch screen and carousel polish */
+        body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif !important; -webkit-font-smoothing: antialiased; }
+        .welcome-screen { background: #fff !important; }
+        .logo { width: 112px !important; height: 112px !important; margin-bottom: 32px !important; animation: rise .9s cubic-bezier(.25,.1,.25,1) both; }
+        .logo img { border-radius: 26px; box-shadow: 0 18px 44px rgba(0,113,227,.32); }
+        .slogan { color: #1d1d1f !important; font-size: clamp(28px, 5vw, 48px) !important; font-weight: 700; letter-spacing: -.035em !important; line-height: 1.15 !important; animation: rise .9s .12s cubic-bezier(.25,.1,.25,1) both; }
+        .slogan small { display: block; margin-top: 14px; font-size: clamp(16px, 2.2vw, 21px); font-weight: 400; color: #6e6e73; letter-spacing: -.01em; }
+        .skip-button { margin-top: 44px; background: #0071e3; color: #fff; border: 0; border-radius: 980px; font: 500 17px/1 inherit; padding: 0 34px; min-height: 50px; cursor: pointer; animation: rise .9s .26s cubic-bezier(.25,.1,.25,1) both; transition: transform .2s cubic-bezier(.34,1.4,.64,1), background-color .2s; }
+        .skip-button:hover { background: #0077ed; } .skip-button:active { transform: scale(.96); }
+        .slider { transition: transform .7s cubic-bezier(.65,0,.35,1) !important; }
+        .slide { overflow: hidden; }
+        .slide img { transform: scale(1.06); transition: transform 6s ease-out; }
+        .slide.on img { transform: scale(1); }
+        .slide-title { font-size: clamp(30px, 5vw, 44px) !important; letter-spacing: -.03em !important; }
+        .slide-text { font-size: clamp(16px, 2vw, 19px) !important; }
+        .slide-content > * { opacity: 0; transform: translateY(14px); transition: opacity .7s .25s, transform .7s .25s cubic-bezier(.25,.1,.25,1); }
+        .slide.on .slide-content > * { opacity: 1; transform: none; }
+        .slide.on .slide-text { transition-delay: .4s; }
+        .next-btn { position: fixed; right: 28px; bottom: 34px; z-index: 20; background: rgba(255,255,255,.22); color: #fff; border: 0; border-radius: 980px; font: 500 16px/1 inherit; padding: 0 22px; min-height: 44px; cursor: pointer;
+          -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: background-color .2s, transform .2s cubic-bezier(.34,1.4,.64,1); }
+        .next-btn:hover { background: rgba(255,255,255,.32); } .next-btn:active { transform: scale(.95); }
+        .next-btn.last { background: #fff; color: #0071e3; }
+        @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .slide-content > * { opacity: 1; transform: none; } }
+    </style>
 </head>
 <body>
     <!-- 欢迎页 -->
     <div class="welcome-screen" id="welcomeScreen">
         <div class="logo">
-            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=200&h=200&fit=crop" alt="R2P-Guard">
+            <img src="img/logo.svg" alt="R2P-Guard">
         </div>
-        <div class="slogan">R2P-Guard: 用 AI 守护每一次发力</div>
-        <button class="skip-button" id="skipButton">完成</button>
+        <div class="slogan">用 AI 守护每一次发力<small>R2P-Guard · 运动员状态评估</small></div>
+        <button class="skip-button" id="skipButton">开始体验</button>
     </div>
 
     <!-- 轮播页 -->
@@ -172,7 +198,7 @@
         <div class="slider" id="slider">
             <!-- 第一张：赛前状态评估 -->
             <div class="slide">
-                <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800&h=1200&fit=crop" alt="赛前状态评估">
+                <img src="img/slide1.svg" alt="赛前状态评估">
                 <div class="slide-content">
                     <div class="slide-title">赛前状态评估</div>
                     <div class="slide-text">
@@ -185,7 +211,7 @@
 
             <!-- 第二张：个性化运动准备 -->
             <div class="slide">
-                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&h=1200&fit=crop" alt="个性化运动准备">
+                <img src="img/slide2.svg" alt="个性化运动准备">
                 <div class="slide-content">
                     <div class="slide-title">个性化运动准备</div>
                     <div class="slide-text">
@@ -199,7 +225,7 @@
 
             <!-- 第三张：疲劳恢复与后续决策 -->
             <div class="slide">
-                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=1200&fit=crop" alt="疲劳恢复与后续决策">
+                <img src="img/slide3.svg" alt="疲劳恢复与后续决策">
                 <div class="slide-content">
                     <div class="slide-title">疲劳恢复与后续决策</div>
                     <div class="slide-text">
@@ -212,6 +238,7 @@
             </div>
         </div>
 
+        <button class="next-btn" id="nextBtn" type="button">继续</button>
         <div class="indicators" id="indicators">
             <div class="indicator active"></div>
             <div class="indicator"></div>
@@ -237,10 +264,13 @@
         function showSlider() {
             welcomeScreen.classList.add('hidden');
             sliderContainer.classList.add('visible');
+            updateSlider();
         }
 
         // 更新轮播
         function updateSlider() {
+            [...slides].forEach((el, i) => el.classList.toggle('on', i === currentIndex));
+            const nb = document.getElementById('nextBtn'); nb.textContent = currentIndex === slides.length - 1 ? '进入 R2P-Guard' : '继续'; nb.classList.toggle('last', currentIndex === slides.length - 1);
             slider.style.transform = `translateX(-${currentIndex * 100}vw)`;
 
             // 更新指示器
@@ -294,6 +324,8 @@
             touchEndX = e.changedTouches[0].screenX;
             handleSwipe();
         });
+
+        document.getElementById('nextBtn').addEventListener('click', e => { e.stopPropagation(); nextSlide(); });
 
         // 点击指示器
         for (let i = 0; i < indicators.length; i++) {

@@ -1,11 +1,20 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>演示视频 · R2P-Guard</title><link rel="stylesheet" href="../styles/global.css"><script src="../demo.js"></script><style>body{margin:0;background:#0f172a;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.wrap{max-width:1180px;margin:auto;padding:30px 24px 70px}header{display:flex;align-items:center;justify-content:space-between;gap:20px}a{color:#9bc4ff}h1{font-size:clamp(30px,5vw,48px);margin:45px 0 8px}p{color:#cbd5e1;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:30px}.tile{background:#1d2a44;border:1px solid #354563;border-radius:17px;overflow:hidden}.tile video{display:block;width:100%;aspect-ratio:16/9;background:#000}.tile h2{font-size:18px;margin:16px 20px 20px}.notice{padding:16px 20px;border-radius:14px;background:#213d64;margin-top:26px}</style></head><body><div class="wrap"><header><strong>R2P-Guard</strong><a href="main.html">返回主界面</a></header><h1>演示视频</h1><p>以下为项目原有的动作示范视频，可直接播放。</p><p class="notice">如需登录、上传个人视频或使用 AI 评估，请<a href="../server-access.html">联系管理员设置服务器及权限</a>。</p><div class="grid"><article class="tile"><video controls preload="metadata" playsinline src="../videos/core1.mp4"></video><h2>核心动作 1</h2></article>
-<article class="tile"><video controls preload="metadata" playsinline src="../videos/core2.mp4"></video><h2>核心动作 2</h2></article>
-<article class="tile"><video controls preload="metadata" playsinline src="../videos/core3.mp4"></video><h2>核心动作 3</h2></article>
-<article class="tile"><video controls preload="metadata" playsinline src="../videos/core4.mp4"></video><h2>核心动作 4</h2></article>
-<article class="tile"><video controls preload="metadata" playsinline src="../videos/core5.mp4"></video><h2>核心动作 5</h2></article>
-<article class="tile"><video controls preload="metadata" playsinline src="../videos/core6.mp4"></video><h2>核心动作 6</h2></article>
-<article class="tile"><video controls preload="metadata" playsinline src="../videos/core7.mp4"></video><h2>核心动作 7</h2></article>
-<article class="tile"><video controls preload="metadata" playsinline src="../videos/core8.mp4"></video><h2>核心动作 8</h2></article>
-<article class="tile"><video controls preload="metadata" playsinline src="../videos/动态拉伸1.mp4"></video><h2>动态拉伸 1</h2></article>
-<article class="tile"><video controls preload="metadata" playsinline src="../videos/动态拉伸2.mp4"></video><h2>动态拉伸 2</h2></article>
-<article class="tile"><video controls preload="metadata" playsinline src="../videos/示范视频.mp4"></video><h2>动作示范</h2></article></div></div></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>训练视频库 · R2P-Guard</title>
+<script src="../demo.js"></script>
+<link rel="stylesheet" href="../styles/apple.css">
+<style>
+.lib{max-width:1120px;margin:0 auto;padding:0 24px}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.tile{background:var(--card);border-radius:var(--r-s);box-shadow:var(--sh);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--sh-h)}
+.tile video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:0}
+.tile h2{font-size:17px;font-weight:600;margin:0;padding:14px 18px 18px}
+</style></head><body><header></header>
+<div class="page-head" style="max-width:1120px"><h1>训练视频库</h1><p>R2P-Guard 全部热身与核心训练示范，共 11 段。</p></div>
+<main class="lib"><div class="lib-grid"><article class="tile"><video controls playsinline preload="metadata" src="../videos/动态拉伸1.mp4"></video><h2>动态拉伸 1</h2></article><article class="tile"><video controls playsinline preload="metadata" src="../videos/动态拉伸2.mp4"></video><h2>动态拉伸 2</h2></article><article class="tile"><video controls playsinline preload="metadata" src="../videos/core1.mp4"></video><h2>四足支撑对侧摸肩</h2></article><article class="tile"><video controls playsinline preload="metadata" src="../videos/core2.mp4"></video><h2>鸟狗伸展</h2></article><article class="tile"><video controls playsinline preload="metadata" src="../videos/core3.mp4"></video><h2>仰卧直腿抬起</h2></article><article class="tile"><video controls playsinline preload="metadata" src="../videos/core4.mp4"></video><h2>骨盆后倾蹬腿</h2></article><article class="tile"><video controls playsinline preload="metadata" src="../videos/core5.mp4"></video><h2>俄罗斯转体</h2></article><article class="tile"><video controls playsinline preload="metadata" src="../videos/core6.mp4"></video><h2>死虫式</h2></article><article class="tile"><video controls playsinline preload="metadata" src="../videos/core7.mp4"></video><h2>直腿交替举腿</h2></article><article class="tile"><video controls playsinline preload="metadata" src="../videos/core8.mp4"></video><h2>臀桥支撑</h2></article><article class="tile"><video controls playsinline preload="metadata" src="../videos/示范视频.mp4"></video><h2>动作示范</h2></article></div></main>
+<script src="../ui.js"></script>
+<script>document.querySelector('.lib-grid').addEventListener('play',e=>document.querySelectorAll('video').forEach(v=>v!==e.target&&v.pause()),true)</script>
+</body></html>
